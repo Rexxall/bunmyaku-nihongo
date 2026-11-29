@@ -1,0 +1,40 @@
+name: 启动卡住 · Can't get it running
+description: 装不上、启动不了、页面打不开 · Install, start or first page fails
+labels: [setup]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        请不要贴版权教材内容、API 密钥、`tutor.json` 或私人笔记。
+        Please do not paste copyrighted textbook content, API keys or private notes.
+  - type: dropdown
+    id: how
+    attributes:
+      label: 怎么运行的 · How are you running it
+      options:
+        - 在线演示 · online demo
+        - 本机 python3 -m bunmyaku · local
+        - 局域网或常驻服务 · LAN or service
+    validations:
+      required: true
+  - type: textarea
+    id: stuck
+    attributes:
+      label: 卡在哪一步 · Where did you get stuck
+      description: 哪条命令或哪个页面，以及看到的提示 · The command or page, and any message you saw
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: 版本 · Version
+      description: "`python3 -m bunmyaku --version` 的输出 · output of the command"
+    validations:
+      required: false
+  - type: input
+    id: environment
+    attributes:
+      label: 环境 · Environment
+      placeholder: macOS 26 / Python 3.12 / Chrome 156
+    validations:
+      required: true
